@@ -12,12 +12,12 @@
 
         <form method="GET" action="{{ route('members') }}" class="flex flex-wrap items-center gap-2">
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, NIM/NIS, jabatan..."
-                   class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm w-64 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
-            <select name="filter" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-indigo-500 outline-none">
+                   class="joyful-focus rounded-xl border border-[var(--joyful-border)] bg-white px-3.5 py-2 text-sm w-64">
+            <select name="filter" class="joyful-focus rounded-xl border border-[var(--joyful-border)] bg-white px-3.5 py-2 text-sm">
                 <option value="">Semua Anggota</option>
                 <option value="pengurus" @selected(request('filter') === 'pengurus')>Pengurus Saja</option>
             </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+            <button type="submit" class="joyful-focus px-4 py-2 rounded-xl bg-[var(--joyful-indigo)] text-white text-sm font-bold hover:-translate-y-0.5 transition-transform joyful-shadow">
                 Cari
             </button>
         </form>
@@ -25,7 +25,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         @forelse ($members as $member)
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs hover:border-indigo-200 transition">
+            <div class="joyful-surface p-5 flex flex-col justify-between hover:-translate-y-1 hover:joyful-shadow transition-transform">
                 <div>
                     <div class="flex items-center gap-3.5">
                         @if ($member->photo_path)
@@ -59,7 +59,7 @@
                 @endif
             </div>
         @empty
-            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            <div class="col-span-full joyful-surface p-10 text-center text-sm text-slate-500">
                 Tidak ada anggota yang cocok dengan pencarian Anda.
             </div>
         @endforelse

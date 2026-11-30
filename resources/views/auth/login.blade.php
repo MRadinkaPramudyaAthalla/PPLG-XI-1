@@ -4,9 +4,9 @@
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-16">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-8">
+    <div class="joyful-surface joyful-shadow-lg p-8">
         <div class="text-center mb-6">
-            <div class="inline-flex h-12 w-12 rounded-2xl bg-indigo-600 text-white font-bold items-center justify-center text-lg mb-3">
+            <div class="inline-flex h-12 w-12 rounded-2xl bg-[var(--joyful-gradient)] text-white font-bold items-center justify-center text-lg mb-3 joyful-shadow">
                 WK
             </div>
             <h1 class="text-2xl font-bold text-slate-900">Login Pengurus Kelas</h1>
@@ -25,24 +25,24 @@
                 <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email</label>
                 <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
                        placeholder="admin@webkelas.test"
-                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+                       class="joyful-focus w-full rounded-xl border border-[var(--joyful-border)] px-3.5 py-2.5 text-sm">
             </div>
 
             <div>
                 <label for="password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
                 <input type="password" id="password" name="password" required
                        placeholder="••••••••"
-                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
+                       class="joyful-focus w-full rounded-xl border border-[var(--joyful-border)] px-3.5 py-2.5 text-sm">
             </div>
 
             <div class="flex items-center justify-between text-sm">
                 <label class="inline-flex items-center gap-2 text-slate-600">
-                    <input type="checkbox" name="remember" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                    <input type="checkbox" name="remember" class="joyful-focus rounded border-[var(--joyful-border)] text-[var(--joyful-indigo)]">
                     Ingat saya
                 </label>
             </div>
 
-            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-xs">
+            <button type="submit" class="joyful-focus w-full py-2.5 px-4 rounded-xl bg-[var(--joyful-indigo)] hover:-translate-y-0.5 text-white font-bold text-sm transition-transform joyful-shadow">
                 Masuk ke Dashboard
             </button>
         </form>
