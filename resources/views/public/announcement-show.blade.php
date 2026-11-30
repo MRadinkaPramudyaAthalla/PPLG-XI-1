@@ -4,11 +4,11 @@
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <a href="{{ route('announcements') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 mb-6">
+    <a href="{{ route('announcements') }}" class="joyful-focus inline-flex items-center gap-1.5 rounded-lg text-sm font-bold text-[#5148c9] hover:text-[#3f95f4] mb-6">
         ← Kembali ke Pengumuman
     </a>
 
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+    <div class="joyful-surface joyful-shadow overflow-hidden">
         <div class="p-8">
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 @if ($announcement->is_pinned)

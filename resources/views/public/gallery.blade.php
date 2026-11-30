@@ -11,12 +11,12 @@
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('gallery') }}"
-               class="px-3.5 py-1.5 rounded-full text-xs font-semibold {{ !request('album') ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} transition">
+               class="joyful-focus px-3.5 py-1.5 rounded-full text-xs font-bold {{ !request('album') ? 'bg-[var(--joyful-indigo)] text-white joyful-shadow' : 'bg-[#eef1ff] text-[#5148c9] hover:-translate-y-0.5' }} transition-transform">
                 Semua
             </a>
             @foreach ($albums as $album)
                 <a href="{{ route('gallery', ['album' => $album]) }}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-semibold {{ request('album') === $album ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} transition">
+                   class="joyful-focus px-3.5 py-1.5 rounded-full text-xs font-bold {{ request('album') === $album ? 'bg-[var(--joyful-indigo)] text-white joyful-shadow' : 'bg-[#eef1ff] text-[#5148c9] hover:-translate-y-0.5' }} transition-transform">
                     {{ $album }}
                 </a>
             @endforeach
@@ -25,7 +25,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="gallery-grid">
         @forelse ($galleries as $photo)
-            <div class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs cursor-pointer hover:shadow-md transition"
+            <div class="joyful-surface group overflow-hidden cursor-pointer hover:-translate-y-1 hover:joyful-shadow transition-transform"
                  onclick="openLightbox('{{ asset('storage/' . $photo->image_path) }}', '{{ addslashes($photo->title) }}', '{{ addslashes($photo->caption ?? '') }}', '{{ $photo->album }}', '{{ optional($photo->event_date)->format('d M Y') }}')">
                 <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
                     <img src="{{ asset('storage/' . $photo->image_path) }}" alt="{{ $photo->title }}"
@@ -45,7 +45,7 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            <div class="col-span-full joyful-surface p-10 text-center text-sm text-slate-500">
                 Belum ada foto di galeri.
             </div>
         @endforelse

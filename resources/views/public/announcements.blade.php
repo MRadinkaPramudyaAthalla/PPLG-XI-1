@@ -11,12 +11,12 @@
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('announcements') }}"
-               class="px-3.5 py-1.5 rounded-full text-xs font-semibold {{ !request('category') ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} transition">
+               class="joyful-focus px-3.5 py-1.5 rounded-full text-xs font-bold {{ !request('category') ? 'bg-[var(--joyful-indigo)] text-white joyful-shadow' : 'bg-[#eef1ff] text-[#5148c9] hover:-translate-y-0.5' }} transition-transform">
                 Semua
             </a>
             @foreach ($categories as $cat)
                 <a href="{{ route('announcements', ['category' => $cat]) }}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-semibold {{ request('category') === $cat ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} transition">
+                   class="joyful-focus px-3.5 py-1.5 rounded-full text-xs font-bold {{ request('category') === $cat ? 'bg-[var(--joyful-indigo)] text-white joyful-shadow' : 'bg-[#eef1ff] text-[#5148c9] hover:-translate-y-0.5' }} transition-transform">
                     {{ $cat }}
                 </a>
             @endforeach
@@ -26,7 +26,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         @forelse ($announcements as $item)
             <a href="{{ route('announcements.show', $item->slug) }}"
-               class="block bg-white rounded-2xl border border-slate-200 p-6 hover:border-indigo-300 hover:shadow-md transition flex flex-col">
+               class="joyful-focus block joyful-surface p-6 hover:-translate-y-1 hover:joyful-shadow transition-transform flex flex-col">
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     @if ($item->is_pinned)
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">📌 Disematkan</span>
@@ -49,7 +49,7 @@
                 <div class="mt-4 text-xs font-semibold text-indigo-600">Baca selengkapnya →</div>
             </a>
         @empty
-            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            <div class="col-span-full joyful-surface p-10 text-center text-sm text-slate-500">
                 Belum ada pengumuman yang dipublikasikan.
             </div>
         @endforelse

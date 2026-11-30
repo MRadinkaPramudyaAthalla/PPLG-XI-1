@@ -12,8 +12,8 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach ($days as $day)
             @php $items = $groupedSchedules->get($day, collect()); @endphp
-            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
-                <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+            <div class="joyful-surface overflow-hidden flex flex-col">
+                <div class="px-5 py-3.5 bg-[var(--joyful-gradient)] text-white flex items-center justify-between">
                     <h2 class="font-bold">{{ $day }}</h2>
                     <span class="text-xs text-slate-300">{{ $items->count() }} sesi</span>
                 </div>

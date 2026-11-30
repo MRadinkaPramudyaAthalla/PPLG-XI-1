@@ -4,8 +4,8 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
-    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-3">
+    <div class="joyful-surface joyful-shadow p-8">
+        <span class="inline-flex px-3 py-1.5 rounded-full text-xs font-bold bg-[#eef1ff] text-[#5148c9] mb-4">
             Tahun Ajaran {{ $profile->academic_year ?? date('Y') }}
         </span>
         <h1 class="text-3xl font-extrabold text-slate-900">{{ $profile->class_name ?? 'Profil Kelas' }}</h1>
@@ -37,7 +37,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             @forelse ($officers as $officer)
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex items-start gap-4 shadow-xs">
+                <div class="joyful-surface p-6 flex items-start gap-4 hover:-translate-y-1 hover:joyful-shadow transition-transform">
                     @if ($officer->photo_path)
                         <img src="{{ asset('storage/' . $officer->photo_path) }}" alt="{{ $officer->name }}" class="h-14 w-14 rounded-2xl object-cover shrink-0">
                     @else
@@ -59,7 +59,7 @@
                     </div>
                 </div>
             @empty
-                <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+                <div class="col-span-full joyful-surface p-8 text-center text-sm text-slate-500">
                     Belum ada pengurus yang ditetapkan.
                 </div>
             @endforelse
