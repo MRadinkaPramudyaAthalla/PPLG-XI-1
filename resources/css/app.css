@@ -7,3 +7,54 @@
     --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
         'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+:root {
+    --joyful-indigo: #6d5dfc;
+    --joyful-blue: #4d96ff;
+    --joyful-green: #55c4a5;
+    --joyful-yellow: #ffd96a;
+    --joyful-coral: #ff9e91;
+    --joyful-mint: #9edcbd;
+    --joyful-surface: #ffffff;
+    --joyful-border: #dfe5f2;
+    --joyful-shadow: 0 8px 18px rgb(109 93 252 / 12%), 0 3px 0 rgb(77 150 255 / 16%);
+    --joyful-shadow-lg: 0 14px 30px rgb(109 93 252 / 16%), 0 5px 0 rgb(77 150 255 / 18%);
+    --joyful-gradient: linear-gradient(135deg, var(--joyful-indigo), var(--joyful-blue) 65%, var(--joyful-green));
+    --joyful-focus-ring: 0 0 0 3px #ffffff, 0 0 0 6px rgb(77 150 255 / 55%);
+}
+
+.joyful-surface {
+    background: var(--joyful-surface);
+    border: 1px solid var(--joyful-border);
+    border-radius: 1rem;
+}
+
+.joyful-surface-gradient {
+    background: var(--joyful-gradient);
+    color: #ffffff;
+}
+
+.joyful-shadow {
+    box-shadow: var(--joyful-shadow);
+}
+
+.joyful-shadow-lg {
+    box-shadow: var(--joyful-shadow-lg);
+}
+
+.joyful-focus:focus-visible,
+.joyful-focus-ring:focus-visible {
+    outline: none;
+    box-shadow: var(--joyful-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
