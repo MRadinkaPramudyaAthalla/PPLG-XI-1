@@ -28,4 +28,14 @@ class ExampleTest extends TestCase
             $response->assertSee('joyful-surface', false);
         }
     }
+
+    public function test_gallery_lightbox_is_accessible(): void
+    {
+        $response = $this->get('/galeri');
+
+        $response->assertOk();
+        $response->assertSee('role="dialog"', false);
+        $response->assertSee('aria-modal="true"', false);
+        $response->assertSee('aria-label="Tutup pratinjau gambar"', false);
+    }
 }

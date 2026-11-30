@@ -15,7 +15,7 @@
             <div class="joyful-surface overflow-hidden flex flex-col">
                 <div class="px-5 py-3.5 bg-[var(--joyful-gradient)] text-white flex items-center justify-between">
                     <h2 class="font-bold">{{ $day }}</h2>
-                    <span class="text-xs text-slate-300">{{ $items->count() }} sesi</span>
+                    <span class="text-xs font-semibold text-white/95">{{ $items->count() }} sesi</span>
                 </div>
                 <div class="divide-y divide-slate-100 flex-1">
                     @forelse ($items as $item)
