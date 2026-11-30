@@ -1,0 +1,51 @@
+<style>
+  .rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .rev-card { border:2px solid #dddfe8; border-radius:16px; overflow:hidden; cursor:pointer; background:white; transition:.15s; }
+  .rev-card.selected { border-color:#246bfe; box-shadow:0 8px 24px rgba(36,107,254,.15); }
+  .rev-head { height:76px; padding:18px; color:white; position:relative; overflow:hidden; }
+  .rev-head:after { content:""; position:absolute; right:-16px; bottom:-28px; width:78px; height:78px; border-radius:24px; background:rgba(255,255,255,.22); transform:rotate(18deg); box-shadow:inset 8px 8px 14px rgba(255,255,255,.18); }
+  .rev-head b { position:relative; z-index:1; font-size:18px; }
+  .rev-body { padding:14px; color:#26324a; }
+  .rev-pills { display:flex; gap:7px; margin-top:10px; }
+  .rev-pill { height:34px; border-radius:10px; flex:1; }
+  .rev-a .rev-head { background:linear-gradient(135deg,#6d5dfc,#4d96ff 65%,#55c4a5); }
+  .rev-a .rev-pill:nth-child(1){background:#ffd96a}.rev-a .rev-pill:nth-child(2){background:#ff9e91}.rev-a .rev-pill:nth-child(3){background:#9edcbd}
+  .rev-b .rev-head { background:linear-gradient(135deg,#ff7f73,#ffb36b 58%,#ffd66b); }
+  .rev-b .rev-pill:nth-child(1){background:#7657d8}.rev-b .rev-pill:nth-child(2){background:#4f97c9}.rev-b .rev-pill:nth-child(3){background:#72c6a4}
+  .rev-c .rev-head { background:linear-gradient(135deg,#3157d5,#7a62df 55%,#c86fc3); }
+  .rev-c .rev-pill:nth-child(1){background:#54c8a1}.rev-c .rev-pill:nth-child(2){background:#ffcf67}.rev-c .rev-pill:nth-child(3){background:#ff8ea1}
+  .rev-note { margin-top:8px; font-size:13px; color:#69758c; }
+  @media(max-width:800px){.rev-grid{grid-template-columns:1fr}}
+</style>
+
+<h2>Pilih revisi warna dan layout</h2>
+<p class="subtitle">Ketiganya sama-sama joyful, hanya berbeda dari sisi energi dan warna dominan.</p>
+
+<div class="rev-grid">
+  <div class="rev-card rev-a" data-choice="a" onclick="toggleSelect(this)">
+    <div class="rev-head"><b>Fresh & Cerah</b></div>
+    <div class="rev-body">
+      <b>Gradien biru → hijau</b>
+      <div class="rev-pills"><div class="rev-pill"></div><div class="rev-pill"></div><div class="rev-pill"></div></div>
+      <p class="rev-note">Visual paling seimbang dan cocok untuk aplikasi sekolah yang aktif.</p>
+    </div>
+  </div>
+
+  <div class="rev-card rev-b" data-choice="b" onclick="toggleSelect(this)">
+    <div class="rev-head"><b>Hangat & Bersahabat</b></div>
+    <div class="rev-body">
+      <b>Oranye → kuning hangat</b>
+      <div class="rev-pills"><div class="rev-pill"></div><div class="rev-pill"></div><div class="rev-pill"></div></div>
+      <p class="rev-note">Lebih ramah dan energik, cocok untuk komunitas serta dokumentasi kegiatan.</p>
+    </div>
+  </div>
+
+  <div class="rev-card rev-c" data-choice="c" onclick="toggleSelect(this)">
+    <div class="rev-head"><b>Kreatif & Modern</b></div>
+    <div class="rev-body">
+      <b>Biru → ungu → magenta</b>
+      <div class="rev-pills"><div class="rev-pill"></div><div class="rev-pill"></div><div class="rev-pill"></div></div>
+      <p class="rev-note">Paling playful dan bergaya editorial, tetapi tetap mudah dibaca.</p>
+    </div>
+  </div>
+</div>

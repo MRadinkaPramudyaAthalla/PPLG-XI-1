@@ -1,0 +1,79 @@
+<style>
+  body { background: #fffaf2; }
+  .joyful-preview { max-width: 1120px; margin: 0 auto; font-family: system-ui, sans-serif; color: #26324a; }
+  .icon { width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+  .icon-lg { width:26px;height:26px; }
+  .joy-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; background:#fff; border-radius:18px; border:1px solid #ffe1a8; box-shadow:0 8px 24px rgba(244,165,65,.12); }
+  .joy-brand { display:flex; align-items:center; gap:10px; font-weight:800; }
+  .joy-logo { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; background:#ff6b6b; color:white; transform:rotate(-4deg); }
+  .joy-links { display:flex; gap:6px; }
+  .joy-links span { padding:8px 10px; border-radius:12px; font-size:13px; }
+  .joy-links .active { background:#fff0a8; color:#7a5700; }
+  .joy-hero { position:relative; overflow:hidden; margin-top:16px; padding:42px 38px; min-height:290px; border-radius:28px; background:linear-gradient(135deg,#7b61ff 0%,#4d96ff 58%,#58c7a3 100%); color:white; }
+  .joy-hero:before,.joy-hero:after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.16); }
+  .joy-hero-orb { position:absolute; right:58px; bottom:28px; width:112px; height:112px; border-radius:32px; background:linear-gradient(145deg,#ffd96a,#ff8c78); box-shadow:18px 22px 32px rgba(64,47,120,.22), inset 10px 10px 18px rgba(255,255,255,.35), inset -10px -12px 18px rgba(219,95,91,.18); transform:rotate(-12deg) skewY(3deg); }
+  .joy-hero-orb:before { content:""; position:absolute; width:44px;height:44px;border-radius:14px;left:-24px;top:-18px;background:#fff6c7;box-shadow:8px 10px 16px rgba(64,47,120,.16);transform:rotate(18deg); }
+  .joy-hero-orb:after { content:""; position:absolute; width:20px;height:20px;border-radius:50%;right:-34px;top:14px;background:#8ee8ce;box-shadow:8px 8px 16px rgba(64,47,120,.14); }
+  .joy-hero:before { width:150px;height:150px;right:-35px;top:-55px; }
+  .joy-hero:after { width:90px;height:90px;right:85px;bottom:-48px; }
+  .joy-badge { display:inline-block; padding:7px 11px; border-radius:999px; background:#fff3ae; color:#725500; font-size:12px; font-weight:800; }
+  .joy-hero h1 { font-size:43px; line-height:1.05; max-width:620px; margin:18px 0 10px; }
+  .joy-hero p { max-width:560px; opacity:.94; }
+  .joy-actions { display:flex; gap:10px; margin-top:24px; }
+  .joy-btn { border:0; border-radius:14px; padding:12px 16px; font-weight:800; }
+  .joy-btn.primary { background:#ffdf67; color:#4d3d00; }
+  .joy-btn.secondary { background:rgba(255,255,255,.18); color:white; }
+  .joy-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:-24px; position:relative; z-index:2; padding:0 18px; }
+  .joy-stat { background:#fff; border:1px solid #ffe8bd; border-radius:18px; padding:16px; box-shadow:0 10px 22px rgba(63,78,101,.08); }
+  .joy-stat b { display:block; font-size:25px; margin-top:4px; }
+  .joy-sections { display:grid; grid-template-columns:1.7fr 1fr; gap:16px; margin-top:18px; }
+  .joy-panel { background:#fff; border:1px solid #f2e6cf; border-radius:22px; padding:18px; }
+  .joy-panel h2 { margin:0 0 12px; font-size:18px; }
+  .joy-card { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:16px; background:#f9f7ff; margin-bottom:8px; }
+  .joy-pin { width:38px;height:38px;border-radius:12px;background:#ffd7a8;display:grid;place-items:center;flex:none; }
+  .joy-pin.coral { background:#ffd8d4;color:#b94a47 }.joy-pin.purple { background:#ded8ff;color:#6554c0 }.joy-pin.mint { background:#cbeedb;color:#2d8061 }.joy-pin.blue { background:#cfe5ff;color:#3b72a8 }
+  .joy-card strong { display:block; }
+  .joy-card small { color:#69758c; }
+  @media(max-width:700px){ .joy-links{display:none}.joy-hero{padding:30px 22px}.joy-hero h1{font-size:34px}.joy-hero-orb{width:82px;height:82px;right:18px;bottom:18px;opacity:.75}.joy-stats{grid-template-columns:repeat(2,1fr)}.joy-sections{grid-template-columns:1fr}.joy-actions{flex-wrap:wrap}}
+</style>
+
+<h2>Konsep visual: Joyful Classroom</h2>
+<p class="subtitle">Hangat, ceria, dan tetap jelas untuk informasi kelas. Silakan lihat proporsi warna, bentuk kartu, dan tingkat kesan playful-nya.</p>
+
+<div class="joyful-preview">
+  <div class="joy-nav">
+    <div class="joy-brand"><div class="joy-logo">XI</div><div>XII RPL 1 / TI-3A<br><small style="color:#8993a5;font-weight:600">Angkatan 2026/2027</small></div></div>
+    <div class="joy-links"><span class="active">Beranda</span><span>Profil</span><span>Anggota</span><span>Jadwal</span><span>Galeri</span></div>
+  </div>
+
+  <div class="joy-hero">
+    <span class="joy-badge" style="display:flex;width:max-content;align-items:center;gap:7px">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m5 5 14 14M19 5 5 19"/></svg>
+      Tahun Ajaran 2026/2027
+    </span>
+    <div class="joy-hero-orb" aria-hidden="true"></div>
+    <h1>XII RPL 1 / TI-3A</h1>
+    <p>Solid, kreatif, dan terus bertumbuh bersama. Semua jadwal, pengumuman, dan kegiatan kelas ada di sini.</p>
+    <div class="joy-actions"><button class="joy-btn primary">Lihat Jadwal Kelas</button><button class="joy-btn secondary">Direktori Anggota (8)</button></div>
+  </div>
+
+  <div class="joy-stats">
+    <div class="joy-stat"><small>Anggota</small><b>8</b></div>
+    <div class="joy-stat"><small>Jadwal</small><b>6</b></div>
+    <div class="joy-stat"><small>Pengumuman</small><b>3</b></div>
+    <div class="joy-stat"><small>Foto</small><b>3</b></div>
+  </div>
+
+  <div class="joy-sections">
+    <div class="joy-panel">
+      <h2>Pengumuman Terbaru</h2>
+      <div class="joy-card"><div class="joy-pin coral"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 17v5M5 3h14l-2 10H7L5 3Z"/><path d="M7 13h10"/></svg></div><div><strong>Pengumpulan Proyek Web Kelas</strong><small>Penting · 30 Nov 2026</small></div></div>
+      <div class="joy-card"><div class="joy-pin purple"><svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><div><strong>Jadwal Foto Angkatan</strong><small>Acara · 29 Nov 2026</small></div></div>
+    </div>
+    <div class="joy-panel">
+      <h2>Jadwal Hari Ini</h2>
+      <div class="joy-card"><div class="joy-pin mint"><svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><strong>Pemrograman Web Lanjut</strong><small>07:30–09:30 · Lab 1</small></div></div>
+      <div class="joy-card"><div class="joy-pin blue"><svg class="icon icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div><div><strong>Basis Data</strong><small>10:00–12:00 · R. 204</small></div></div>
+    </div>
+  </div>
+</div>
