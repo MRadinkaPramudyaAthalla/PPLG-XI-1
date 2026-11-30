@@ -8,20 +8,20 @@
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-[#f8fafc] text-slate-800 antialiased min-h-screen flex flex-col">
     @php
         $className = $profile->class_name ?? 'WebKelas';
         $academicYear = $profile->academic_year ?? date('Y');
     @endphp
 
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <header class="sticky top-0 z-40 bg-[#fffdf8]/95 backdrop-blur-md border-b border-[var(--joyful-border)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <a href="{{ route('home') }}" class="flex items-center gap-3 group">
+                <a href="{{ route('home') }}" class="joyful-focus rounded-xl flex items-center gap-3 group">
                     @if (!empty($profile?->logo_path))
-                        <img src="{{ asset('storage/' . $profile->logo_path) }}" alt="{{ $className }}" class="h-9 w-9 rounded-xl object-cover ring-1 ring-slate-200">
+                        <img src="{{ asset('storage/' . $profile->logo_path) }}" alt="{{ $className }}" class="h-10 w-10 rounded-xl object-cover ring-2 ring-white shadow-[var(--joyful-shadow)]">
                     @else
-                        <div class="h-9 w-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition">
+                        <div class="h-10 w-10 rounded-xl bg-[var(--joyful-gradient)] text-white font-bold flex items-center justify-center joyful-shadow group-hover:-translate-y-0.5 transition-transform" aria-label="Logo {{ $className }}">
                             {{ strtoupper(substr($className, 0, 2)) }}
                         </div>
                     @endif
@@ -44,7 +44,7 @@
                     @endphp
                     @foreach ($navItems as $item)
                         <a href="{{ route($item['route']) }}"
-                           class="px-3.5 py-2 rounded-lg text-sm font-medium transition {{ request()->routeIs($item['pattern']) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="joyful-focus px-3.5 py-2 rounded-xl text-sm font-semibold transition {{ request()->routeIs($item['pattern']) ? 'text-[#5148c9] bg-[#eef1ff] shadow-[0_3px_0_rgb(77_150_255/18%)]' : 'text-slate-600 hover:text-[#5148c9] hover:bg-white' }}">
                             {{ $item['label'] }}
                         </a>
                     @endforeach
@@ -52,17 +52,17 @@
 
                 <div class="flex items-center gap-2">
                     @auth
-                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-xs">
+                        <a href="{{ route('admin.dashboard') }}" class="joyful-focus hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-[var(--joyful-indigo)] text-white hover:-translate-y-0.5 transition-transform joyful-shadow">
                             Dashboard
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                        <a href="{{ route('login') }}" class="joyful-focus hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-[#5148c9] bg-[#eef1ff] border border-[#dfe5f2] hover:-translate-y-0.5 transition-transform">
                             Login Pengurus
                         </a>
                     @endauth
 
-                    <button type="button" id="mobile-menu-btn" aria-label="Buka menu"
-                            class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <button type="button" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu"
+                            class="joyful-focus md:hidden p-2.5 rounded-xl text-slate-700 bg-white border border-[var(--joyful-border)] hover:text-[#5148c9]">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -71,20 +71,20 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--joyful-border)] bg-[#fffdf8] px-4 py-3 space-y-1">
             @foreach ($navItems as $item)
                 <a href="{{ route($item['route']) }}"
-                   class="block px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs($item['pattern']) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100' }}">
+                   class="joyful-focus block px-3 py-2 rounded-xl text-sm font-semibold {{ request()->routeIs($item['pattern']) ? 'bg-[#eef1ff] text-[#5148c9]' : 'text-slate-600 hover:bg-white hover:text-[#5148c9]' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
             <div class="pt-2 border-t border-slate-100">
                 @auth
-                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-indigo-600 hover:bg-indigo-50">
+                    <a href="{{ route('admin.dashboard') }}" class="joyful-focus block px-3 py-2 rounded-xl text-sm font-semibold text-[#5148c9] hover:bg-[#eef1ff]">
                         Dashboard Admin
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                    <a href="{{ route('login') }}" class="joyful-focus block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white">
                         Login Pengurus
                     </a>
                 @endauth
@@ -96,7 +96,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-t border-slate-200 mt-16">
+    <footer class="bg-[#fffdf8] border-t border-[var(--joyful-border)] mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
             <div>
                 <span class="font-semibold text-slate-700">{{ $className }}</span> &middot; Tahun Ajaran {{ $academicYear }}
@@ -108,8 +108,12 @@
     </footer>
 
     <script>
-        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        const mobileMenuButton = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton?.addEventListener('click', () => {
+            const isOpen = mobileMenu?.classList.toggle('hidden') === false;
+            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
         });
     </script>
     @stack('scripts')
