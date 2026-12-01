@@ -37,6 +37,7 @@ class ExampleTest extends TestCase
         $response->assertSee('page-enter', false);
         $response->assertSee('mobile-menu-enter', false);
         $response->assertSee('aria-expanded="false"', false);
+        $response->assertSee("setAttribute('aria-expanded', String(!isOpen))", false);
     }
 
     public function test_gallery_lightbox_is_accessible(): void

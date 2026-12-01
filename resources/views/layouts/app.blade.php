@@ -131,8 +131,8 @@
                 requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
             }
 
-            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
-            mobileMenuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+            mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+            mobileMenuButton.setAttribute('aria-label', isOpen ? 'Buka menu' : 'Tutup menu');
         });
     </script>
     @stack('scripts')
