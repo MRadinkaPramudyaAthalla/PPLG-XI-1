@@ -1,0 +1,12 @@
+[submodule ".agents/skills/caveman"]
+	path = .agents/skills/caveman
+	url = https://github.com/JuliusBrussee/caveman
+[submodule ".agents/skills/ponytail"]
+	path = .agents/skills/ponytail
+	url = https://github.com/DietrichGebert/ponytail
+[submodule ".agents/skills/superpowers"]
+	path = .agents/skills/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule ".agents/skills/ui-ux-pro-max-skill"]
+	path = .agents/skills/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
