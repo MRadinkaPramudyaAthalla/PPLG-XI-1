@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="mobile-menu-enter hidden md:hidden border-t border-[var(--joyful-border)] bg-[#fffdf8] px-4 py-3 space-y-1">
+        <div id="mobile-menu" class="mobile-menu-enter hidden md:hidden border-t border-[var(--joyful-border)] bg-[#fffdf8] px-4 py-3 space-y-1" aria-hidden="true">
             @foreach ($navItems as $item)
                 <a href="{{ route($item['route']) }}"
                    class="joyful-focus block px-3 py-2 rounded-xl text-sm font-semibold {{ request()->routeIs($item['pattern']) ? 'bg-[#eef1ff] text-[#5148c9]' : 'text-slate-600 hover:bg-white hover:text-[#5148c9]' }}">
@@ -110,18 +110,25 @@
     <script>
         const mobileMenuButton = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        let mobileMenuCloseTimer;
+
         mobileMenuButton?.addEventListener('click', () => {
             if (!mobileMenu) {
                 return;
             }
 
-            const isOpen = mobileMenu.classList.contains('hidden');
+            const isOpen = mobileMenu.classList.contains('is-open');
             if (isOpen) {
-                mobileMenu.classList.remove('hidden');
-                requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
-            } else {
                 mobileMenu.classList.remove('is-open');
-                window.setTimeout(() => mobileMenu.classList.add('hidden'), 180);
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                mobileMenuCloseTimer = window.setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+            } else {
+                window.clearTimeout(mobileMenuCloseTimer);
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.setAttribute('aria-hidden', 'false');
+                requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
             }
 
             mobileMenuButton.setAttribute('aria-expanded', String(isOpen));

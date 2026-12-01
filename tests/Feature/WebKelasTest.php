@@ -24,6 +24,18 @@ class WebKelasTest extends TestCase
         $this->get('/admin')->assertRedirect('/login');
     }
 
+    public function test_admin_sidebar_is_visible_on_desktop(): void
+    {
+        $this->seed();
+
+        $user = User::where('email', 'admin@webkelas.test')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('lg:opacity-100', false);
+    }
+
     public function test_admin_can_login_and_access_dashboard(): void
     {
         $this->seed();
