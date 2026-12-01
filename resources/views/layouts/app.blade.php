@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--joyful-border)] bg-[#fffdf8] px-4 py-3 space-y-1">
+        <div id="mobile-menu" class="mobile-menu-enter hidden md:hidden border-t border-[var(--joyful-border)] bg-[#fffdf8] px-4 py-3 space-y-1">
             @foreach ($navItems as $item)
                 <a href="{{ route($item['route']) }}"
                    class="joyful-focus block px-3 py-2 rounded-xl text-sm font-semibold {{ request()->routeIs($item['pattern']) ? 'bg-[#eef1ff] text-[#5148c9]' : 'text-slate-600 hover:bg-white hover:text-[#5148c9]' }}">
@@ -92,7 +92,7 @@
         </div>
     </header>
 
-    <main class="flex-1">
+    <main class="flex-1 page-enter">
         @yield('content')
     </main>
 
@@ -111,7 +111,19 @@
         const mobileMenuButton = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileMenuButton?.addEventListener('click', () => {
-            const isOpen = mobileMenu?.classList.toggle('hidden') === false;
+            if (!mobileMenu) {
+                return;
+            }
+
+            const isOpen = mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden');
+                requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
+            } else {
+                mobileMenu.classList.remove('is-open');
+                window.setTimeout(() => mobileMenu.classList.add('hidden'), 180);
+            }
+
             mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
             mobileMenuButton.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
         });

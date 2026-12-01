@@ -29,6 +29,16 @@ class ExampleTest extends TestCase
         }
     }
 
+    public function test_public_layout_exposes_accessible_motion_states(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('page-enter', false);
+        $response->assertSee('mobile-menu-enter', false);
+        $response->assertSee('aria-expanded="false"', false);
+    }
+
     public function test_gallery_lightbox_is_accessible(): void
     {
         $response = $this->get('/galeri');

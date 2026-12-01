@@ -48,6 +48,55 @@
     box-shadow: var(--joyful-focus-ring);
 }
 
+.page-enter {
+    animation: page-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.mobile-menu-enter {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+        opacity 180ms ease,
+        transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.mobile-menu-enter.is-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.joyful-press {
+    transition:
+        transform 160ms cubic-bezier(.22, 1, .36, 1),
+        box-shadow 160ms ease;
+}
+
+.joyful-press:active {
+    transform: translateY(1px) scale(.98);
+}
+
+.admin-sidebar-enter {
+    opacity: 0;
+    transition:
+        opacity 180ms ease,
+        transform 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.admin-sidebar-enter.is-open {
+    opacity: 1;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
