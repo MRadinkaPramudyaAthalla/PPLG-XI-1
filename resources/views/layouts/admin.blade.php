@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex">
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-200 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 flex flex-col">
+    <aside id="admin-sidebar" class="admin-sidebar-enter lg:opacity-100 fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-200 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 flex flex-col">
         <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
                 <div class="h-8 w-8 rounded-lg bg-indigo-500 text-white font-bold flex items-center justify-center">WK</div>
@@ -93,8 +93,14 @@
 
     <script>
         const sidebar = document.getElementById('admin-sidebar');
-        document.getElementById('open-sidebar-btn')?.addEventListener('click', () => sidebar?.classList.remove('-translate-x-full'));
-        document.getElementById('close-sidebar-btn')?.addEventListener('click', () => sidebar?.classList.add('-translate-x-full'));
+        document.getElementById('open-sidebar-btn')?.addEventListener('click', () => {
+            sidebar?.classList.remove('-translate-x-full');
+            sidebar?.classList.add('is-open');
+        });
+        document.getElementById('close-sidebar-btn')?.addEventListener('click', () => {
+            sidebar?.classList.remove('is-open');
+            sidebar?.classList.add('-translate-x-full');
+        });
     </script>
 </body>
 </html>
